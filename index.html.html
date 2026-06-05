@@ -1,0 +1,538 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>定制收纳 · 客户需求采集</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,PingFang SC,Microsoft YaHei,sans-serif;background:#F8F4EF;color:#3D2B1F;overflow-x:hidden}
+.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,#3D2B1F,#5C4033,#6B4F3A,#8B6B4A);color:#fff;padding:36px 24px;text-align:center;position:relative;overflow:hidden}
+.cover .logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#C4956A,#D4A574);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:28px;color:#3D2B1F;font-weight:700}
+.cover h1{font-size:30px;font-weight:700;line-height:1.3;margin-bottom:6px}
+.cover h1 em{font-style:normal;background:linear-gradient(135deg,#C4956A,#D4A574);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cover .sub{font-size:14px;color:rgba(255,255,255,.45);max-width:300px;line-height:1.6;margin-bottom:40px}
+.cover .tagline{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:32px}
+.cover .tagline span{font-size:12px;padding:5px 14px;border-radius:20px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6)}
+.cover .btn-start{display:inline-flex;align-items:center;gap:8px;padding:14px 48px;border:none;border-radius:50px;background:linear-gradient(135deg,#C4956A,#D4A574);color:#3D2B1F;font-size:16px;font-weight:600;cursor:pointer;transition:all .3s}
+.cover .btn-start:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(196,149,106,.3)}
+.cover .shop-tag{position:fixed;top:16px;left:16px;font-size:12px;padding:5px 14px;border-radius:20px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);z-index:10}
+section{display:none;padding:24px 16px 32px;max-width:500px;margin:0 auto}
+section.active{display:block}
+.s-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.s-head .num{width:26px;height:26px;border-radius:7px;background:#8B6B4A;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.s-head h2{font-size:17px;font-weight:600}
+.s-head .s-tag{margin-left:auto;font-size:10px;padding:2px 10px;border-radius:5px;background:#EDE4DA;color:#8B6B4A;white-space:nowrap}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:10px;box-shadow:0 1px 8px rgba(139,107,74,.06)}
+.card-title{font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.fg{margin-bottom:12px}
+.fg:last-child{margin-bottom:0}
+.fg label{display:block;font-size:12px;font-weight:500;color:#8B6B4A;margin-bottom:4px}
+.fg label .req{color:#e74c3c}
+.fg .hlp{font-size:11px;color:#B5A69A;margin-top:2px}
+input[type=text],input[type=tel],input[type=number],textarea,select{width:100%;padding:9px 12px;border:1.5px solid #E8DDD0;border-radius:8px;font-size:14px;color:#3D2B1F;background:#FAF8F5;outline:none;transition:border .2s;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:#C4956A;background:#fff}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.opt-card{position:relative;padding:9px 10px;border-radius:9px;border:2px solid #E8DDD0;background:#FAF8F5;cursor:pointer;transition:all .2s;text-align:center;font-size:13px;color:#6B5A4E}
+.opt-card:hover{border-color:#C4956A;color:#C4956A}
+.opt-card input{position:absolute;opacity:0}
+.opt-card:has(input:checked){border-color:#8B6B4A;background:#F5EDE4;color:#3D2B1F;font-weight:600}
+.opt-card .sub{font-size:10px;color:#B5A69A;margin-top:2px}
+.opt-card:has(input:checked) .sub{color:#8B6B4A}
+.btn-group{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-primary{background:#8B6B4A;color:#fff}
+.btn-primary:hover{background:#7A5D3E}
+.btn-outline{background:transparent;color:#8B6B4A;border:1.5px solid #E8DDD0}
+.btn-outline:hover{background:#F5EDE4}
+.btn-gold{background:linear-gradient(135deg,#C4956A,#D4A574);color:#3D2B1F}
+.progress-bar{display:flex;gap:4px;margin-bottom:16px;padding:0 4px}
+.progress-bar .p{height:4px;flex:1;border-radius:2px;background:#E8DDD0;transition:all .4s}
+.progress-bar .p.done{background:#C4956A}
+.progress-bar .p.active{background:#8B6B4A}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#3D2B1F;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;opacity:0;transition:all .4s;z-index:999;pointer-events:none}
+.toast.show{opacity:1}
+#ty{display:none;text-align:center;padding:80px 20px}
+#ty .icon{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#C4956A,#D4A574);color:#3D2B1F;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+#ty h2{font-size:22px;margin-bottom:6px}
+#ty p{font-size:14px;color:#B5A69A;line-height:1.7}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pain-item{padding:8px 10px;border-radius:8px;border:1.5px solid #E8DDD0;background:#FAF8F5;cursor:pointer;transition:all .2s;font-size:12px;text-align:center}
+.pain-item:hover{border-color:#C4956A}
+.pain-item.selected{border-color:#8B6B4A;background:#F5EDE4;font-weight:600}
+.summary{font-size:13px;color:#666;line-height:2.2}
+.summary span{display:inline-block;min-width:80px;color:#C4956A}
+</style>
+</head>
+<body>
+<!-- COVER -->
+<div class="cover" id="coverPage">
+<div class="logo">纳</div>
+<h1>定制收纳<br><em>需求采集</em></h1>
+<div class="sub">5分钟 · 帮您梳理全屋收纳需求 · 设计师精准服务</div>
+<div class="tagline"><span>人体工学</span><span>行为数据</span><span>痛点定位</span></div>
+<button class="btn-start" onclick="start()">开始填写</button>
+</div>
+<div class="progress-bar" id="progressBar" style="display:none;padding:12px 16px 0">
+<div class="p active" data-step="1"></div>
+<div class="p" data-step="2"></div>
+<div class="p" data-step="3"></div>
+<div class="p" data-step="4"></div>
+</div>
+<!-- STEP 1 -->
+<section id="s1">
+<div class="s-head"><div class="num">01</div><h2>基础信息</h2><span class="s-tag">2分钟</span></div>
+<div class="card">
+<div class="card-title">联系信息</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="fg"><label>您的称呼 <span class="req">*</span></label><input type="text" id="name" placeholder="如：张女士"></div>
+<div class="fg"><label>手机号 <span class="req">*</span></label><input type="tel" id="phone" placeholder="方便设计师联系"></div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">房屋信息</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="fg"><label>面积 (㎡) <span class="req">*</span></label><input type="number" id="area" placeholder="如：120"></div>
+<div class="fg"><label>常住人口 <span class="req">*</span></label><input type="number" id="pop" placeholder="人数" value="3"></div>
+</div>
+<div class="fg"><label>房屋状态</label>
+<div class="opt-grid-3">
+<label class="opt-card"><input type="radio" name="hs" value="新房装修"><span>新房装修</span></label>
+<label class="opt-card"><input type="radio" name="hs" value="旧房改造"><span>旧房改造</span></label>
+<label class="opt-card"><input type="radio" name="hs" value="局部定制"><span>局部定制</span></label>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">预算范围</div>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="bg" value="1万以内"><span>1万以内</span></label>
+<label class="opt-card"><input type="radio" name="bg" value="1-3万"><span>1-3万</span></label>
+<label class="opt-card"><input type="radio" name="bg" value="3-5万"><span>3-5万</span></label>
+<label class="opt-card"><input type="radio" name="bg" value="5万以上"><span>5万以上</span></label>
+</div>
+</div>
+<div class="btn-group"><button class="btn btn-primary" onclick="goStep(2)">下一步 →</button></div>
+</section>
+<!-- STEP 2 -->
+<section id="s2">
+<div class="s-head"><div class="num">02</div><h2>痛点与体态</h2><span class="s-tag">2分钟</span></div>
+<div class="card">
+<div class="card-title">哪些空间让您头疼？<span style="font-weight:400;font-size:11px;color:#B5A69A">（可多选）</span></div>
+<div class="pain-grid" id="painGrid">
+<div class="pain-item" data-val="厨房">🍳 厨房</div>
+<div class="pain-item" data-val="卧室">🛏️ 卧室</div>
+<div class="pain-item" data-val="客厅">🛋️ 客厅</div>
+<div class="pain-item" data-val="餐厅">🍽️ 餐厅</div>
+<div class="pain-item" data-val="玄关">🚪 玄关</div>
+<div class="pain-item" data-val="书房">📚 书房</div>
+<div class="pain-item" data-val="阳台">🌿 阳台</div>
+<div class="pain-item" data-val="卫生间">🚻 卫生间</div>
+</div>
+<div class="fg" style="margin-top:8px">
+<label>具体说说最头疼的问题</label>
+<textarea id="painDetail" rows="2" placeholder="如：厨房台面不够用、衣柜挂衣区太少..."></textarea>
+</div>
+</div>
+<div class="card">
+<div class="card-title">使用者体态</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="fg"><label>主要使用者身高 (cm) <span class="req">*</span></label><input type="number" id="height" placeholder="如：165"></div>
+<div class="fg"><label>家中最高成员</label><input type="number" id="heightMax" placeholder="如：180"></div>
+</div>
+<div class="fg"><label>是否有特殊需求</label>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="need" value="老人"><span>👴 老人居住</span></label>
+<label class="opt-card"><input type="radio" name="need" value="儿童"><span>👶 有小孩</span></label>
+<label class="opt-card"><input type="radio" name="need" value="无障碍"><span>♿ 无障碍需求</span></label>
+<label class="opt-card"><input type="radio" name="need" value="无特殊"><span>✅ 无特殊需求</span></label>
+</div>
+</div>
+</div>
+<div class="btn-group">
+<button class="btn btn-outline" onclick="goStep(1)">← 上一步</button>
+<button class="btn btn-primary" onclick="goStep(3)">下一步 →</button>
+</div>
+</section>
+<!-- STEP 3 -->
+<section id="s3">
+<div class="s-head"><div class="num">03</div><h2>生活习惯</h2><span class="s-tag">1分钟</span></div>
+<div class="card">
+<div class="card-title">🍳 厨房使用频率</div>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="cook" value="每天"><span>每天做饭</span><div class="sub">三餐都做</div></label>
+<label class="opt-card"><input type="radio" name="cook" value="经常"><span>经常做</span><div class="sub">每周5-6天</div></label>
+<label class="opt-card"><input type="radio" name="cook" value="偶尔"><span>偶尔做</span><div class="sub">每周2-3天</div></label>
+<label class="opt-card"><input type="radio" name="cook" value="很少"><span>很少开火</span><div class="sub">偶尔煮面</div></label>
+</div>
+</div>
+<div class="card">
+<div class="card-title">👔 衣物类型占比</div>
+<div class="fg"><label>哪种衣物最多？</label>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="cloth" value="正装"><span>👔 正装多</span></label>
+<label class="opt-card"><input type="radio" name="cloth" value="休闲"><span>👕 休闲多</span></label>
+<label class="opt-card"><input type="radio" name="cloth" value="长款"><span>🧥 长款大衣多</span></label>
+<label class="opt-card"><input type="radio" name="cloth" value="均衡"><span>📊 比较均衡</span></label>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">🛒 购物习惯</div>
+<div class="fg"><label>囤货习惯</label>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="stock" value="大量"><span>📦 爱囤货</span><div class="sub">需要大储物空间</div></label>
+<label class="opt-card"><input type="radio" name="stock" value="适量"><span>🛍️ 适量备货</span><div class="sub">够用就行</div></label>
+<label class="opt-card"><input type="radio" name="stock" value="即用"><span>🏃 随用随买</span><div class="sub">很少囤积</div></label>
+<label class="opt-card"><input type="radio" name="stock" value="极简"><span>🌿 极简主义</span><div class="sub">断舍离</div></label>
+</div>
+</div>
+</div>
+<div class="btn-group">
+<button class="btn btn-outline" onclick="goStep(2)">← 上一步</button>
+<button class="btn btn-primary" onclick="goStep(4)">下一步 →</button>
+</div>
+</section>
+<!-- STEP 4 -->
+<section id="s4">
+<div class="s-head"><div class="num">04</div><h2>偏好与确认</h2><span class="s-tag">1分钟</span></div>
+<div class="card">
+<div class="card-title">🎨 风格偏好</div>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="style" value="现代"><span>现代简约</span></label>
+<label class="opt-card"><input type="radio" name="style" value="原木"><span>原木风</span></label>
+<label class="opt-card"><input type="radio" name="style" value="轻奢"><span>轻奢风</span></label>
+<label class="opt-card"><input type="radio" name="style" value="新中式"><span>新中式</span></label>
+<label class="opt-card"><input type="radio" name="style" value="极简"><span>极简白</span></label>
+<label class="opt-card"><input type="radio" name="style" value="不确定"><span>🤷 不确定</span></label>
+</div>
+</div>
+<div class="card">
+<div class="card-title">🔑 最看重的三点 <span style="font-weight:400;font-size:11px;color:#B5A69A">（选3个）</span></div>
+<div class="opt-grid" id="keyGrid">
+<label class="opt-card"><input type="checkbox" name="key" value="收纳容量"><span>收纳容量</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="易打理"><span>易打理清洁</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="环保"><span>环保板材</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="颜值"><span>外观颜值</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="耐用"><span>耐用结实</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="性价比"><span>性价比</span></label>
+</div>
+</div>
+<div class="card">
+<div class="card-title">📝 其他需求</div>
+<textarea id="other" rows="2" placeholder="还有什么想告诉设计师的？如：家里有宠物、想要开放式厨房..."></textarea>
+</div>
+<div class="card" style="background:linear-gradient(135deg,#FDF8F3,#fff);border:2px solid #8B6B4A">
+<div class="card-title" style="color:#8B6B4A">📊 填写摘要</div>
+<div class="summary">
+<div><span>👤 客户</span> <span id="sumName">未填写</span></div>
+<div><span>🏠 面积</span> <span id="sumArea">0</span> ㎡ · <span id="sumPop">0</span> 人</div>
+<div><span>🚨 痛点</span> <span id="sumPain">0</span> 个区域</div>
+<div><span>📐 身高</span> <span id="sumHeight">0</span> cm</div>
+</div>
+</div>
+<div class="btn-group" style="flex-direction:column;gap:8px">
+<button class="btn btn-gold" onclick="submitForm()" style="font-size:15px;padding:14px;border-radius:12px">📨 提交需求</button>
+<button class="btn btn-outline" onclick="goStep(3)">← 返回修改</button>
+</div>
+</section>
+<div id="ty">
+<div class="icon">✓</div>
+<h2>提交成功</h2>
+<p id="tyMsg">感谢您的填写！<br>设计师将在24小时内与您联系</p>
+<button class="btn btn-gold" onclick="location.reload()" style="padding:12px 40px;border-radius:12px;border:none;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit">📝 再填一份</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- COVER -->
+<div class="cover" id="coverPage">
+<div class="logo">纳</div>
+<h1>定制收纳<br><em>需求采集</em></h1>
+<div class="sub">5分钟 · 帮您梳理全屋收纳需求 · 设计师精准服务</div>
+<div class="tagline"><span>人体工学</span><span>行为数据</span><span>痛点定位</span></div>
+<button class="btn-start" onclick="start()">开始填写</button>
+</div>
+<div class="progress-bar" id="progressBar" style="display:none;padding:12px 16px 0">
+<div class="p active" data-step="1"></div>
+<div class="p" data-step="2"></div>
+<div class="p" data-step="3"></div>
+<div class="p" data-step="4"></div>
+</div>
+
+<section id="s1">
+<div class="s-head"><div class="num">01</div><h2>基础信息</h2><span class="s-tag">2分钟</span></div>
+<div class="card">
+<div class="card-title">联系信息</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="fg"><label>您的称呼 <span class="req">*</span></label><input type="text" id="name" placeholder="如：张女士"></div>
+<div class="fg"><label>手机号 <span class="req">*</span></label><input type="tel" id="phone" placeholder="方便设计师联系"></div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">房屋信息</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="fg"><label>面积 (㎡) <span class="req">*</span></label><input type="number" id="area" placeholder="如：120"></div>
+<div class="fg"><label>常住人口 <span class="req">*</span></label><input type="number" id="pop" placeholder="人数" value="3"></div>
+</div>
+<div class="fg"><label>房屋状态</label>
+<div class="opt-grid-3">
+<label class="opt-card"><input type="radio" name="hs" value="新房装修"><span>新房装修</span></label>
+<label class="opt-card"><input type="radio" name="hs" value="旧房改造"><span>旧房改造</span></label>
+<label class="opt-card"><input type="radio" name="hs" value="局部定制"><span>局部定制</span></label>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">预算范围</div>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="bg" value="1万以内"><span>1万以内</span></label>
+<label class="opt-card"><input type="radio" name="bg" value="1-3万"><span>1-3万</span></label>
+<label class="opt-card"><input type="radio" name="bg" value="3-5万"><span>3-5万</span></label>
+<label class="opt-card"><input type="radio" name="bg" value="5万以上"><span>5万以上</span></label>
+</div>
+</div>
+<div class="btn-group"><button class="btn btn-primary" onclick="goStep(2)">下一步 →</button></div>
+</section>
+
+<section id="s2">
+<div class="s-head"><div class="num">02</div><h2>痛点与体态</h2><span class="s-tag">2分钟</span></div>
+<div class="card">
+<div class="card-title">哪些空间让您头疼？<span style="font-weight:400;font-size:11px;color:#B5A69A">（可多选）</span></div>
+<div class="pain-grid" id="painGrid">
+<div class="pain-item" data-val="厨房">🍳 厨房</div>
+<div class="pain-item" data-val="卧室">🛏️ 卧室</div>
+<div class="pain-item" data-val="客厅">🛋️ 客厅</div>
+<div class="pain-item" data-val="餐厅">🍽️ 餐厅</div>
+<div class="pain-item" data-val="玄关">🚪 玄关</div>
+<div class="pain-item" data-val="书房">📚 书房</div>
+<div class="pain-item" data-val="阳台">🌿 阳台</div>
+<div class="pain-item" data-val="卫生间">🚻 卫生间</div>
+</div>
+<div class="fg" style="margin-top:8px">
+<label>具体说说最头疼的问题</label>
+<textarea id="painDetail" rows="2" placeholder="如：厨房台面不够用、衣柜挂衣区太少..."></textarea>
+</div>
+</div>
+<div class="card">
+<div class="card-title">使用者体态</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="fg"><label>主要使用者身高 (cm) <span class="req">*</span></label><input type="number" id="height" placeholder="如：165"></div>
+<div class="fg"><label>家中最高成员</label><input type="number" id="heightMax" placeholder="如：180"></div>
+</div>
+<div class="fg"><label>是否有特殊需求</label>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="need" value="老人"><span>👴 老人居住</span></label>
+<label class="opt-card"><input type="radio" name="need" value="儿童"><span>👶 有小孩</span></label>
+<label class="opt-card"><input type="radio" name="need" value="无障碍"><span>♿ 无障碍需求</span></label>
+<label class="opt-card"><input type="radio" name="need" value="无特殊"><span>✅ 无特殊需求</span></label>
+</div>
+</div>
+</div>
+<div class="btn-group">
+<button class="btn btn-outline" onclick="goStep(1)">← 上一步</button>
+<button class="btn btn-primary" onclick="goStep(3)">下一步 →</button>
+</div>
+</section>
+
+<section id="s3">
+<div class="s-head"><div class="num">03</div><h2>生活习惯</h2><span class="s-tag">1分钟</span></div>
+<div class="card">
+<div class="card-title">🍳 厨房使用频率</div>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="cook" value="每天"><span>每天做饭</span><div class="sub">三餐都做</div></label>
+<label class="opt-card"><input type="radio" name="cook" value="经常"><span>经常做</span><div class="sub">每周5-6天</div></label>
+<label class="opt-card"><input type="radio" name="cook" value="偶尔"><span>偶尔做</span><div class="sub">每周2-3天</div></label>
+<label class="opt-card"><input type="radio" name="cook" value="很少"><span>很少开火</span><div class="sub">偶尔煮面</div></label>
+</div>
+</div>
+<div class="card">
+<div class="card-title">👔 衣物类型占比</div>
+<div class="fg"><label>哪种衣物最多？</label>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="cloth" value="正装"><span>👔 正装多</span></label>
+<label class="opt-card"><input type="radio" name="cloth" value="休闲"><span>👕 休闲多</span></label>
+<label class="opt-card"><input type="radio" name="cloth" value="长款"><span>🧥 长款大衣多</span></label>
+<label class="opt-card"><input type="radio" name="cloth" value="均衡"><span>📊 比较均衡</span></label>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-title">🛒 购物习惯</div>
+<div class="fg"><label>囤货习惯</label>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="stock" value="大量"><span>📦 爱囤货</span><div class="sub">需要大储物空间</div></label>
+<label class="opt-card"><input type="radio" name="stock" value="适量"><span>🛍️ 适量备货</span><div class="sub">够用就行</div></label>
+<label class="opt-card"><input type="radio" name="stock" value="即用"><span>🏃 随用随买</span><div class="sub">很少囤积</div></label>
+<label class="opt-card"><input type="radio" name="stock" value="极简"><span>🌿 极简主义</span><div class="sub">断舍离</div></label>
+</div>
+</div>
+</div>
+<div class="btn-group">
+<button class="btn btn-outline" onclick="goStep(2)">← 上一步</button>
+<button class="btn btn-primary" onclick="goStep(4)">下一步 →</button>
+</div>
+</section>
+
+<section id="s4">
+<div class="s-head"><div class="num">04</div><h2>偏好与确认</h2><span class="s-tag">1分钟</span></div>
+<div class="card">
+<div class="card-title">🎨 风格偏好</div>
+<div class="opt-grid">
+<label class="opt-card"><input type="radio" name="style" value="现代"><span>现代简约</span></label>
+<label class="opt-card"><input type="radio" name="style" value="原木"><span>原木风</span></label>
+<label class="opt-card"><input type="radio" name="style" value="轻奢"><span>轻奢风</span></label>
+<label class="opt-card"><input type="radio" name="style" value="新中式"><span>新中式</span></label>
+<label class="opt-card"><input type="radio" name="style" value="极简"><span>极简白</span></label>
+<label class="opt-card"><input type="radio" name="style" value="不确定"><span>🤷 不确定</span></label>
+</div>
+</div>
+<div class="card">
+<div class="card-title">🔑 最看重的三点 <span style="font-weight:400;font-size:11px;color:#B5A69A">（选3个）</span></div>
+<div class="opt-grid" id="keyGrid">
+<label class="opt-card"><input type="checkbox" name="key" value="收纳容量"><span>收纳容量</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="易打理"><span>易打理清洁</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="环保"><span>环保板材</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="颜值"><span>外观颜值</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="耐用"><span>耐用结实</span></label>
+<label class="opt-card"><input type="checkbox" name="key" value="性价比"><span>性价比</span></label>
+</div>
+</div>
+<div class="card">
+<div class="card-title">📝 其他需求</div>
+<textarea id="other" rows="2" placeholder="还有什么想告诉设计师的？如：家里有宠物、想要开放式厨房..."></textarea>
+</div>
+<div class="card" style="background:linear-gradient(135deg,#FDF8F3,#fff);border:2px solid #8B6B4A">
+<div class="card-title" style="color:#8B6B4A">📊 填写摘要</div>
+<div class="summary">
+<div><span>👤 客户</span> <span id="sumName">未填写</span></div>
+<div><span>🏠 面积</span> <span id="sumArea">0</span> ㎡ · <span id="sumPop">0</span> 人</div>
+<div><span>🚨 痛点</span> <span id="sumPain">0</span> 个区域</div>
+<div><span>📐 身高</span> <span id="sumHeight">0</span> cm</div>
+</div>
+</div>
+<div class="btn-group" style="flex-direction:column;gap:8px">
+<button class="btn btn-gold" onclick="submitForm()" style="font-size:15px;padding:14px;border-radius:12px">📨 提交需求</button>
+<button class="btn btn-outline" onclick="goStep(3)">← 返回修改</button>
+</div>
+</section>
+
+<div id="ty">
+<div class="icon">✓</div>
+<h2>提交成功</h2>
+<p id="tyMsg">感谢您的填写！<br>设计师将在24小时内与您联系</p>
+<button class="btn btn-gold" onclick="location.reload()" style="padding:12px 40px;border-radius:12px;border:none;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit">📝 再填一份</button>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// ========== Supabase 配置 ==========
+var SUPABASE_URL = "https://yemmvzbvynuzqdsoqwja.supabase.co";
+var SUPABASE_KEY = "sb_secret_gP12de2XXz8wBq4dYc4P-A_Yvbck-WM";
+
+// ========== 门店识别 ==========
+var shopName = new URLSearchParams(window.location.search).get("shop") || "";
+if (shopName) {
+  document.getElementById("coverPage").insertAdjacentHTML("afterbegin", "<div class=\"shop-tag\" style=\"position:fixed;top:16px;left:16px;font-size:12px;padding:5px 14px;border-radius:20px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);z-index:10\">\U0001F3EA " + shopName + "</div>");
+}
+
+var step = 1;
+function start() {
+  document.querySelector(".cover").style.display = "none";
+  document.getElementById("progressBar").style.display = "flex";
+  document.getElementById("s1").classList.add("active");
+}
+function goStep(n) {
+  document.querySelectorAll("section.active").forEach(function(s){s.classList.remove("active")});
+  document.getElementById("s" + n).classList.add("active");
+  step = n;
+  updateProgress();
+  if (n === 4) updateSummary();
+}
+function updateProgress() {
+  var dots = document.querySelectorAll(".progress-bar .p");
+  dots.forEach(function(d,i) {
+    d.classList.remove("active","done");
+    if (i + 1 < step) d.classList.add("done");
+    else if (i + 1 === step) d.classList.add("active");
+  });
+}
+document.querySelectorAll(".pain-item").forEach(function(el) {
+  el.addEventListener("click", function() { this.classList.toggle("selected"); });
+});
+document.querySelectorAll("#keyGrid input").forEach(function(cb) {
+  cb.addEventListener("change", function() {
+    if (document.querySelectorAll("#keyGrid input:checked").length > 3) this.checked = false;
+  });
+});
+function updateSummary() {
+  document.getElementById("sumName").textContent = document.getElementById("name").value || "未填写";
+  document.getElementById("sumArea").textContent = document.getElementById("area").value || "0";
+  document.getElementById("sumPop").textContent = document.getElementById("pop").value || "0";
+  document.getElementById("sumHeight").textContent = document.getElementById("height").value || "0";
+  document.getElementById("sumPain").textContent = document.querySelectorAll(".pain-item.selected").length;
+}
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show")}, 2500);
+}
+function submitForm() {
+  var name = document.getElementById("name").value.trim();
+  var phone = document.getElementById("phone").value.trim();
+  var area = document.getElementById("area").value;
+  var height = document.getElementById("height").value;
+  if (!name) { toast("请填写您的称呼"); return; }
+  if (!phone || phone.length < 8) { toast("请填写正确的手机号"); return; }
+  if (!area || area < 10) { toast("请填写房屋面积"); return; }
+  if (!height || height < 50) { toast("请填写使用者身高"); return; }
+  var pains = [];
+  document.querySelectorAll(".pain-item.selected").forEach(function(el){pains.push(el.getAttribute("data-val"))});
+  var data = {
+    shop: shopName,
+    name: name, phone: phone,
+    area: Number(area), population: Number(document.getElementById("pop").value) || 0,
+    house_status: (document.querySelector("input[name=hs]:checked")||{}).value || "",
+    budget: (document.querySelector("input[name=bg]:checked")||{}).value || "",
+    pains: pains.join(","),
+    pain_detail: document.getElementById("painDetail").value,
+    height: Number(height), height_max: Number(document.getElementById("heightMax").value) || 0,
+    special_need: (document.querySelector("input[name=need]:checked")||{}).value || "",
+    cook_freq: (document.querySelector("input[name=cook]:checked")||{}).value || "",
+    cloth_type: (document.querySelector("input[name=cloth]:checked")||{}).value || "",
+    stock: (document.querySelector("input[name=stock]:checked")||{}).value || "",
+    style: (document.querySelector("input[name=style]:checked")||{}).value || "",
+    keys: Array.from(document.querySelectorAll("#keyGrid input:checked")).map(function(c){return c.value}).join(","),
+    other: document.getElementById("other").value
+  };
+  // 提交到Supabase
+  var btn = event.target;
+  btn.disabled = true;
+  btn.textContent = "提交中...";
+  fetch(SUPABASE_URL + "/rest/v1/customers", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY,
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify(data)
+  }).then(function(r) {
+    if (!r.ok) throw new Error("提交失败: " + r.status);
+    document.querySelectorAll("section.active").forEach(function(s){s.classList.remove("active")});
+    document.getElementById("progressBar").style.display = "none";
+    var msg = "感谢您的填写！";
+    if (shopName) msg += "<br>\U0001F3EA " + shopName + " 将尽快与您联系";
+    else msg += "<br>设计师将在24小时内与您联系";
+    document.getElementById("tyMsg").innerHTML = msg;
+    document.getElementById("ty").style.display = "block";
+  }).catch(function(err) {
+    toast(err.message);
+    btn.disabled = false;
+    btn.textContent = "\U0001F4E8 提交需求";
+  });
+}
+</script>
+</body>
+</html>
+
